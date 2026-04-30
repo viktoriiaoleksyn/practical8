@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    #counter {
+      font-size: 40px;
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<p id="counter">0</p>
+
+<button id="decrementButton">-</button>
+<button id="incrementButton">+</button>
+
+<script>
+  const counterElement = document.getElementById('counter');
+  const decButton = document.getElementById('decrementButton');
+  const incButton = document.getElementById('incrementButton');
+
+  let count = 0;
+
+  decButton.addEventListener('click', () => {
+    count--;
+    counterElement.textContent = count;
+  });
+
+  incButton.addEventListener('click', () => {
+    count++;
+    counterElement.textContent = count;
+  });
+</script>
+
+</body>
+</html>

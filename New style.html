@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      transition: background-color 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    button { padding: 10px; font-size: 16px; cursor: pointer; }
+    p { font-size: 24px; transition: color 0.3s; }
+  </style>
+</head>
+<body>
+
+<p id="text">Дальтоніки не зрозуміють</p>
+<button id="colorButton">Натисни</button>
+
+<script>
+  const button = document.getElementById('colorButton');
+  const text = document.getElementById('text');
+  const body = document.body;
+
+  function getRandomColor() {
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  button.addEventListener('click', () => {
+    body.style.backgroundColor = getRandomColor();
+    text.style.color = getRandomColor();
+  });
+</script>
+
+</body>
+</html>

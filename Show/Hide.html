@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Показати/Сховати</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin-top: 60px;
+      background-color: #f4f6f8;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      background-color: #4a6fa5;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background-color: #344e76;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #text {
+      font-size: 24px;
+      color: #333;
+      margin-top: 20px;
+      
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    
+    .hidden {
+      opacity: 0 !important;
+      transform: scale(0.8) rotate(-5deg) !important;
+      pointer-events: none; 
+    }
+
+    p {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="toggleBtn">Сховати текст</button>
+  <p id="text">Я текст</p>
+  <p>Інший текст</p>
+
+  <script>
+    const button = document.getElementById('toggleBtn');
+    const targetText = document.getElementById('text');
+
+    button.addEventListener('click', () => {
+      
+      if (targetText.classList.contains('hidden')) {
+        
+        targetText.classList.remove('hidden');
+        button.textContent = "Сховати текст";
+      } else {
+        
+        targetText.classList.add('hidden');
+        button.textContent = "Показати текст";
+      }
+    });
+  </script>
+
+</body>
+</html>
